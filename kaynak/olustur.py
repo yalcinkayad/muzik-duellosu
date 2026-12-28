@@ -19,7 +19,7 @@ for a in sira:
     n=0; lim=(26 if a in gor else 18) if j['dil']=='tr' else 12; da=d(a)
     for favTur in(1,0):
       for r in j['sonuc']:
-        if r.get('kind')!='song' or not r.get('previewUrl'): continue
+        if r.get('artistId')==282145420 or r.get('kind')!='song' or not r.get('previewUrl'): continue
         ka=d(r['artistName'])
         if ka!=da and not any(d(p)==da for p in re.split(r',|&| ve | feat\.? | x ',r['artistName'])): continue
         ad=r['trackName']; t=re.sub(r'\s*[\(\[](feat|with|ft)\.?[^\)\]]*[\)\]]','',ad,flags=re.I)
