@@ -1,1 +1,10 @@
 # muzik-duellosu
+
+İki kişilik müzik tanıma oyunu. `index.html` tek başına çalışır; internet bağlantısı ister.
+
+- `kaynak/sablon.html`: oyunun kendisi (şarkı listesi olmadan)
+- `kaynak/data/`: sanatçı listeleri ve öne çıkarılan şarkılar
+- `kaynak/topla.py`: şarkı bilgilerini iTunes Search API'den yavaş tempoda toplar (`kaynak/ham/` klasörü gerekir)
+- `kaynak/olustur.py`: listeyi temizler ve oyunu üretir
+
+Şarkı kesitleri Apple'dan yayınlanır, bu depoda ses dosyası yoktur.

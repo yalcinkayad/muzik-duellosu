@@ -1,0 +1,57 @@
+# Kendi listelerimizde görülenler
+Muse
+Radiohead
+Led Zeppelin
+Pink Floyd
+Journey
+Whitney Houston
+Barbra Streisand
+Sia
+Ed Sheeran
+LP
+Paloma Faith
+Bruno Mars
+Harry Styles
+Doja Cat
+Meghan Trainor
+Kadebostany
+Koop
+Blackfield
+Jack White
+Apocalyptica
+Gipsy Kings
+Bob Sinclar
+INNA
+David Guetta
+L'Impératrice
+# Aynı çizgiden eklenen önerilen sanatçılar
+Queen
+Nirvana
+Metallica
+Scorpions
+Guns N' Roses
+Bon Jovi
+Aerosmith
+The Cranberries
+Coldplay
+Red Hot Chili Peppers
+Linkin Park
+Evanescence
+Arctic Monkeys
+The Killers
+Oasis
+U2
+Adele
+Amy Winehouse
+Lana Del Rey
+Michael Jackson
+Madonna
+ABBA
+Britney Spears
+Shakira
+Lady Gaga
+Rihanna
+Maroon 5
+Imagine Dragons
+Placebo
+The Rolling Stones

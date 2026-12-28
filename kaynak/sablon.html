@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Müzik düellosu</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap">
+<style>
+:root{--zemin:#ffd23f;--murekkep:#1f1235;--a:#e8371f;--b:#2a3bd1;--kagit:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--zemin);color:var(--murekkep);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+main{min-height:100%;max-width:760px;margin:auto;display:flex;flex-direction:column;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));gap:14px}
+[hidden]{display:none!important}
+h1{font-size:clamp(38px,11vw,60px);line-height:.98;font-weight:900;margin:4px 0;letter-spacing:-.02em}
+h2{font-size:26px;line-height:1.1;margin:0;font-weight:900}
+p{margin:0}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:10px 16px;background:var(--kagit);font-weight:700;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--murekkep);outline-offset:2px}
+.ana{background:var(--murekkep);color:#fff;font-size:19px;min-height:60px}
+.sade{background:none;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+#alan [data-p]{padding:10px 4px;white-space:nowrap}
+.sira{display:flex;gap:10px;flex-wrap:wrap}.sira>*{flex:1 1 0}
+.orta{text-align:center}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bottom:6px}
+.sec{display:flex;gap:6px;flex-wrap:wrap}
+.sec button{flex:1 1 auto;padding:8px 12px;font-weight:500;background:#ffe58c}
+.sec button[aria-pressed=true]{background:var(--murekkep);color:#fff;font-weight:700}
+.mod{display:grid;gap:8px}
+.mod button{text-align:left;background:#ffe58c;font-weight:400;display:block;width:100%}
+.mod b{display:block;font-size:19px;font-weight:900}
+.mod button[aria-pressed=true]{background:var(--kagit);box-shadow:inset 0 0 0 4px var(--murekkep)}
+.isim input{width:100%;height:54px;border:0;border-radius:14px;padding:0 14px;color:#fff;font-weight:900;font-size:20px}
+#adA{background:var(--a)}#adB{background:var(--b)}
+.skor{display:flex;align-items:stretch;gap:8px}
+.skor div{flex:1;border-radius:14px;color:#fff;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;font-weight:700;overflow:hidden}
+.skor div span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.skor strong{font-size:32px;line-height:1;font-weight:900}
+.kA{background:var(--a)}.kB{background:var(--b)}
+.plak{width:min(62vw,34vh,320px);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;background:repeating-radial-gradient(circle,#1a1a1f 0 3px,#2b2b33 3px 5px);display:grid;place-items:center}
+.plak::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,#fff0,#ffffff3a 8%,#fff0 16%,#fff0 50%,#ffffff2e 58%,#fff0 66%)}
+.etiket{width:44%;aspect-ratio:1;border-radius:50%;background:var(--a);background-size:cover;background-position:center;display:grid;place-items:center;color:#fff;font-weight:900;font-size:34px;position:relative}
+.don .etiket{animation:d 1.8s linear infinite}@keyframes d{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.don .etiket{animation:none}}
+.sure{display:flex;gap:6px}.sure i{flex:1;font-style:normal;text-align:center;border-radius:8px;padding:5px 0;background:#ffe58c;font-size:14px}
+.sure i.su{background:var(--murekkep);color:#fff;font-weight:700}
+.zil{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:150px}
+.zil button{color:#fff;font-size:clamp(22px,7vw,34px);font-weight:900;border-radius:22px;overflow-wrap:anywhere;box-shadow:inset 0 -10px 0 #0003}
+.zil button:active{box-shadow:inset 0 4px 0 #0004}
+.zil button:disabled{opacity:.3;cursor:default}
+.sik{display:grid;gap:8px}.sik button{text-align:left}.sik button:disabled{opacity:.35;text-decoration:line-through}
+.kart{background:var(--kagit);border-radius:18px;padding:16px;display:grid;gap:10px}
+.sarki{font-size:28px;line-height:1.08;font-weight:900;overflow-wrap:anywhere}
+.ln{display:flex;gap:8px;flex-wrap:wrap}
+.ln a{color:inherit;font-weight:700;background:#ffe58c;border-radius:12px;padding:12px 14px;text-decoration:none;flex:1 1 auto;text-align:center}
+.kucuk{font-size:14px}
+#liste li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1f123522}
+#liste ul{list-style:none;margin:0;padding:0}#liste input{width:100%;height:50px;border:0;border-radius:14px;padding:0 14px;background:#fff}
+#liste li.yok span{opacity:.45;text-decoration:line-through}
+.sayi{font-size:74px;font-weight:900;line-height:1}
+</style></head><body><main>
+
+<section id="giris" style="display:grid;gap:18px">
+ <div><h1>Müzik düellosu</h1><p><b id="adet"></b> şarkı hazır. Telefonu aranıza koyun.</p></div>
+ <div class="sira isim"><label><span class="kucuk">1. oyuncu</span><input id="adA" maxlength="14" autocomplete="off"></label><label><span class="kucuk">2. oyuncu</span><input id="adB" maxlength="14" autocomplete="off"></label></div>
+ <div class="mod" id="modlar"></div>
+ <fieldset><legend>Dil</legend><div class="sec" data-a="dil"></div></fieldset>
+ <fieldset><legend>Şarkılar</legend><div class="sec" data-a="zor"></div></fieldset>
+ <fieldset id="fsCevap"><legend>Cevap</legend><div class="sec" data-a="cevap"></div></fieldset>
+ <fieldset><legend>Tur sayısı</legend><div class="sec" data-a="tur"></div></fieldset>
+ <p id="uyari" role="alert" hidden></p>
+ <button class="ana" id="basla">Başlat</button>
+ <button class="sade" id="listeAc">Şarkı listesine bak</button>
+</section>
+
+<section id="oyun" hidden style="display:flex;flex-direction:column;gap:14px;flex:1">
+ <div class="skor"><div class="kA"><span id="sA"></span><strong id="pA">0</strong></div><div class="kB"><span id="sB"></span><strong id="pB">0</strong></div></div>
+ <p class="orta"><b id="turY"></b> <span id="soru"></span></p>
+ <div class="plak" id="plak"><div class="etiket" id="etiket">?</div></div>
+ <div id="alan" style="display:flex;flex-direction:column;gap:12px;flex:1" aria-live="polite"></div>
+ <button class="sade" id="bitir">Oyunu bitir</button>
+</section>
+
+<section id="son" hidden style="display:grid;gap:18px;text-align:center;margin:auto 0"></section>
+
+<section id="liste" hidden style="display:grid;gap:12px">
+ <h2>Şarkı listesi</h2><input id="ara" placeholder="Şarkı ya da sanatçı ara" aria-label="Şarkı ya da sanatçı ara">
+ <p class="kucuk" id="bulunan"></p><ul id="ul"></ul><button class="ana" id="listeKapa">Geri dön</button>
+</section>
+</main>
+<audio id="ses" preload="auto" playsinline></audio>
+<script>const VERI=/*VERI*/[];</script>
+<script>{
+// VERI satırı: [id, şarkı, sanatçı, kesit adresi, kapak adresi, dil(0 Türkçe,1 yabancı), sıra(0 en bilinen), kendi listemizde mi]
+const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S=VERI.map(v=>({id:v[0],ad:v[1],kim:v[2],ses:'https://audio-ssl.itunes.apple.com/itunes-assets/'+v[3],kapak:'https://is1-ssl.mzstatic.com/image/thumb/'+v[4],dil:v[5],sira:v[6],bizim:v[7]}));
+const oku=(k,d)=>{try{return JSON.parse(localStorage.getItem('md_'+k))??d}catch{return d}}, yaz=(k,v)=>{try{localStorage.setItem('md_'+k,JSON.stringify(v))}catch{}};
+const MOD={sarki:['Kaç Saniyede?','Kısacık kesitten şarkıyı bul. Ne kadar erken, o kadar çok puan.'],ses:['Bu Ses Kimin?','Şarkıyı değil, söyleyeni bul.'],dj:['DJ Sensin','Sırayla birbirinize şarkıyı baştan açın. Spotify ya da YouTube Music kullanır.']};
+const SEC={dil:[['karisik','Türkçe ağırlıklı'],['tr','Sadece Türkçe'],['yb','Sadece yabancı']],zor:[['bilinen','En bilinenler'],['hepsi','Hepsi'],['bizim','Bizim şarkılar']],cevap:[['sesli','Sesli söyle'],['sik','4 şık']],tur:[[10,'10'],[20,'20'],[30,'30']]};
+const ADIM={sarki:[[1,5],[3,4],[5,3],[10,2],[30,1]],ses:[[5,4],[10,3],[20,2],[30,1]]};
+const GOREV=['kahveleri yapıyor','sonraki filmi karşı tarafa seçtiriyor','bir şarkıyı baştan sona söylüyor','beş dakika masaj yapıyor','tatlıyı ısmarlıyor','kazananın seçtiği şarkıda dans ediyor'];
+let A={mod:'sarki',dil:'karisik',zor:'bilinen',cevap:'sesli',tur:10,ad:['1. oyuncu','2. oyuncu'],...oku('ayar',{})}, yasak=new Set(oku('yasak',[])), sorulan=new Set(oku('sorulan',[]));
+let G=null; const ses=$('ses'); let zaman=0, calNo=0;
+
+const goster=k=>{for(const s of['giris','oyun','son','liste'])$(s).hidden=s!==k;scrollTo(0,0)};
+function menu(){
+ $('adet').textContent=S.length.toLocaleString('tr-TR'); $('adA').value=A.ad[0]; $('adB').value=A.ad[1];
+ $('modlar').innerHTML=Object.entries(MOD).map(([k,m])=>`<button data-m="${k}" aria-pressed="${A.mod===k}"><b>${m[0]}</b>${m[1]}</button>`).join('');
+ document.querySelectorAll('.sec').forEach(d=>d.innerHTML=SEC[d.dataset.a].map(([v,t])=>`<button data-v="${v}" aria-pressed="${String(A[d.dataset.a])===String(v)}">${t}</button>`).join(''));
+ $('fsCevap').hidden=A.mod==='dj'; $('uyari').hidden=true; yaz('ayar',A)}
+$('modlar').onclick=e=>{const b=e.target.closest('button');if(b){A.mod=b.dataset.m;menu()}};
+document.querySelectorAll('.sec').forEach(d=>d.onclick=e=>{const b=e.target.closest('button');if(b){const v=b.dataset.v;A[d.dataset.a]=d.dataset.a==='tur'?+v:v;menu()}});
+['adA','adB'].forEach((i,n)=>$(i).oninput=()=>{A.ad[n]=$(i).value.trim()||(n?'2. oyuncu':'1. oyuncu');yaz('ayar',A)});
+
+const uygun=dil=>S.filter(s=>!yasak.has(s.id)&&(dil===-1||s.dil===dil)&&(A.zor==='hepsi'||(A.zor==='bizim'?s.bizim:s.sira<6||s.bizim)));
+function cek(){ // önce dili, sonra sanatçıyı, sonra şarkıyı seçer; böylece çok şarkılı sanatçılar baskın çıkmaz
+ let dil=A.dil==='tr'?0:A.dil==='yb'?1:Math.random()<.8?0:1, h=uygun(dil); if(!h.length&&A.dil==='karisik')h=uygun(-1); if(!h.length)return null;
+ let y=h.filter(s=>!sorulan.has(s.id)&&!G.kul.has(s.id)); if(!y.length){h.forEach(s=>sorulan.delete(s.id));y=h.filter(s=>!G.kul.has(s.id));if(!y.length)y=h}
+ const son=G.sonKim, k=[...new Set(y.map(s=>s.kim))], k2=k.filter(x=>!son.includes(x)), kim=rs(k2.length?k2:k), s=rs(y.filter(x=>x.kim===kim));
+ G.kul.add(s.id);son.push(kim);if(son.length>8)son.shift();sorulan.add(s.id);yaz('sorulan',[...sorulan]);return s}
+const rs=a=>a[Math.random()*a.length|0], kar=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+$('basla').onclick=()=>{G={tur:0,p:[0,0],kul:new Set,sonKim:[],ilk:Math.random()<.5?0:1}; if(!uygun(A.dil==='tr'?0:A.dil==='yb'?1:-1).length){$('uyari').textContent='Bu seçimlere uyan şarkı yok. "Şarkılar" bölümünden "Hepsi"ni seç.';$('uyari').hidden=false;return}
+ $('sA').textContent=A.ad[0];$('sB').textContent=A.ad[1];goster('oyun');yeni()};
+$('bitir').onclick=()=>{dur();G.tur?son():(goster('giris'),menu())};
+function puan(){$('pA').textContent=G.p[0];$('pB').textContent=G.p[1]}
+function dur(){clearTimeout(zaman);calNo++;ses.pause();$('plak').classList.remove('don')}
+function yeni(){dur();if(G.tur>=A.tur)return son();G.tur++;puan();$('etiket').style.backgroundImage='';$('etiket').textContent='?';$('turY').textContent=`Tur ${G.tur}/${A.tur}.`;
+ $('plak').hidden=A.mod==='dj'; if(A.mod==='dj')return dj();
+ G.s=cek();G.ad=0;G.kapali=[false,false];G.elenen=new Set;G.calindi=false;
+ $('soru').textContent=A.mod==='ses'?'Kim söylüyor?':'Hangi şarkı?';
+ const al=s=>A.mod==='ses'?s.kim:s.ad, sik=new Set([al(G.s)]), hav=kar(S.filter(x=>x.dil===G.s.dil&&x.sira<6)); for(const x of hav){if(sik.size>3)break;sik.add(al(x))} G.sik=kar([...sik]);
+ ses.src=G.s.ses;ses.load();calma()}
+const adimlar=()=>ADIM[A.mod], sureler=()=>`<div class="sure">${adimlar().map(([s,p],i)=>`<i class="${i===G.ad?'su':''}">${s} sn<br>${p} puan</i>`).join('')}</div>`;
+function calma(){const son=G.ad===adimlar().length-1;
+ $('alan').innerHTML=sureler()+`<div class="sira"><button id="cal" class="ana">${G.calindi?'Tekrar çal':'Çal'}</button>${son?'<button id="pas">Bilemedik</button>':`<button id="uzat">${adimlar()[G.ad+1][0]} saniyeye uzat</button>`}</div><div class="zil">${[0,1].map(n=>`<button class="${n?'kB':'kA'}" data-z="${n}" ${G.kapali[n]||!G.calindi?'disabled':''}>${esc(A.ad[n])}</button>`).join('')}</div>`;
+ $('cal').onclick=()=>cal(adimlar()[G.ad][0]); if($('uzat'))$('uzat').onclick=()=>{G.ad++;calma();cal(adimlar()[G.ad][0])}; if($('pas'))$('pas').onclick=()=>ac(-1);
+ $('alan').querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>zil(+b.dataset.z))}
+async function cal(sn,yenile=true){dur();const no=calNo;$('cal')&&($('cal').textContent='Yükleniyor');
+ try{ses.currentTime=0}catch{}
+ try{await ses.play()}catch(e){if(no!==calNo)return;
+  if(yenile&&e.name!=='NotAllowedError'){try{const j=await(await fetch('https://itunes.apple.com/lookup?country=tr&id='+G.s.id)).json(),u=j.results[0]?.previewUrl;if(no!==calNo)return;if(u){G.s.ses=u;ses.src=u;return cal(sn,false)}}catch{} if(no!==calNo)return}
+  $('alan').innerHTML=`<div class="kart"><b>Bu şarkı çalınamadı.</b><p>İnternet bağlantını kontrol et ya da başka şarkıya geç. Kimse puan kaybetmez.</p><div class="sira"><button id="dene">Tekrar dene</button><button class="ana" id="baska">Başka şarkı</button></div></div>`;
+  $('dene').onclick=()=>{calma();cal(sn)};$('baska').onclick=()=>{G.tur--;yeni()};return}
+ if(no!==calNo)return; G.calindi=true;$('plak').classList.add('don');$('cal').textContent='Tekrar çal';
+ $('alan').querySelectorAll('[data-z]').forEach(b=>b.disabled=G.kapali[+b.dataset.z]);
+ zaman=setTimeout(dur,sn*1000)}
+function zil(n){if(!G.calindi||G.kapali[n])return;dur();G.kim=n;const o=1-n;navigator.vibrate?.(60);
+ const bas=`<h2 class="orta">${esc(A.ad[n])} bastı</h2>`;
+ if(A.cevap==='sik'){$('alan').innerHTML=bas+`<div class="sik">${G.sik.map((x,i)=>`<button data-i="${i}" ${G.elenen.has(x)?'disabled':''}>${esc(x)}</button>`).join('')}</div>`;
+  $('alan').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const x=G.sik[+b.dataset.i];if(x===(A.mod==='ses'?G.s.kim:G.s.ad))ac(n);else{G.elenen.add(x);yanlis(n)}})}
+ else{$('alan').innerHTML=bas+`<p class="orta">Cevabını yüksek sesle söyle.</p><button class="ana" id="goster">Cevabı göster</button><button id="bos">${G.kapali[o]?'Bilemedi':`Bilemedi, sıra sende ${esc(A.ad[o])}`}</button>`;
+  $('goster').onclick=()=>ac(-2);$('bos').onclick=()=>yanlis(n)}}
+function yanlis(n){G.kapali[n]=true;G.kapali[1-n]?ac(-1):calma()}
+const linkler=s=>{const q=encodeURIComponent(s.ad+' '+s.kim);return `<div class="ln"><a target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify</a><a target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${q}">YouTube Music</a><a target="_blank" rel="noopener" href="https://music.apple.com/tr/song/${s.id}">Apple Music</a></div>`};
+function ac(k){ // k: puanı alan oyuncu, -1 kimse, -2 sesli cevap onay bekliyor
+ const s=G.s,p=adimlar()[G.ad][1];let ver=k>=0?k:-1;if(ver>=0)G.p[ver]+=p;puan();
+ $('etiket').textContent=s.kapak&&navigator.onLine?'':'♪';$('etiket').style.backgroundImage=`url("${s.kapak}")`;
+ const kart=`<div class="kart"><div><p class="sarki">${esc(s.ad)}</p><p>${esc(s.kim)}</p></div>${linkler(s)}</div>`;
+ if(k===-2){$('alan').innerHTML=kart+`<h2 class="orta">${esc(A.ad[G.kim])} bildi mi?</h2><div class="sira"><button class="ana" id="evet">Bildi, +${p}</button><button id="hayir">Bilemedi</button></div>`;$('evet').onclick=()=>ac(G.kim);$('hayir').onclick=()=>ac(-1);return}
+ $('alan').innerHTML=kart+`<h2 class="orta">${ver>=0?esc(A.ad[ver])+' +'+p:'Bu tur puan yok'}</h2><div class="sira"><button id="dinle">Kesiti dinle</button><button class="ana" id="ileri">${G.tur>=A.tur?'Sonucu gör':'Sonraki şarkı'}</button></div><div class="sira">${ver>=0?'<button class="sade kucuk" id="geri">Puanı geri al</button>':''}<button class="sade kucuk" id="sorma">Bunu bir daha sorma</button></div>`;
+ $('dinle').onclick=()=>{const c=ses.paused;dur();if(c){const no=calNo;try{ses.currentTime=0}catch{}ses.play().then(()=>{if(no===calNo){$('plak').classList.add('don');zaman=setTimeout(dur,30000)}},()=>{})}};
+ $('ileri').onclick=yeni;if($('geri'))$('geri').onclick=()=>{G.p[ver]-=p;puan();$('geri').remove()};
+ $('sorma').onclick=()=>{yasak.add(s.id);yaz('yasak',[...yasak]);$('sorma').textContent='Listeden çıkarıldı';$('sorma').disabled=true}}
+
+// DJ: sıradaki oyuncu gizlice şarkı seçer, kendi uygulamasında baştan açar
+function dj(){const d=(G.ilk+G.tur)%2,o=1-d;$('soru').textContent=`DJ: ${A.ad[d]}`;
+ $('alan').innerHTML=`<h2 class="orta">Telefonu ${esc(A.ad[d])} alsın</h2><p class="orta">${esc(A.ad[o])} ekrana bakmasın.</p><button class="ana" id="ac3">Şarkıları göster</button>`;
+ const uc=()=>{const l=[];for(let i=0;i<3;i++){const s=cek();if(s)l.push(s)}
+  $('alan').innerHTML=`<h2>Birini seç</h2><div class="sik">${l.map((s,i)=>`<button data-i="${i}"><b>${esc(s.ad)}</b><br>${esc(s.kim)}</button>`).join('')}</div><button class="sade" id="yenile">Başka üç şarkı</button>`;
+  $('yenile').onclick=uc;$('alan').querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>sec(l[+b.dataset.i]))};
+ const sec=s=>{const P=[[1,5],[3,4],[5,3],[10,2],[30,1]];$('alan').innerHTML=`<div class="kart"><div><p class="sarki">${esc(s.ad)}</p><p>${esc(s.kim)}</p></div>${linkler(s)}<p class="kucuk">Uygulamada şarkıyı baştan aç, önce 1 saniye çalıp durdur. Bilemezse uzat.</p></div><h2>${esc(A.ad[o])} kaçıncı saniyede bildi?</h2><div class="sira">${P.map(([n,p])=>`<button data-p="${p}">${n} sn<br>+${p}</button>`).join('')}</div><button id="yok">Bilemedi, ${esc(A.ad[d])} +1</button>`;
+  $('alan').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{G.p[o]+=+b.dataset.p;yeni()});$('yok').onclick=()=>{G.p[d]++;yeni()}};
+ $('ac3').onclick=uc}
+
+function son(){dur();puan();const[a,b]=G.p,k=a===b?-1:a>b?0:1;
+ $('son').innerHTML=`<h1>${k<0?'Berabere':esc(A.ad[k])+' kazandı'}</h1><div class="skor"><div class="kA"><span>${esc(A.ad[0])}</span><strong class="sayi">${a}</strong></div><div class="kB"><span>${esc(A.ad[1])}</span><strong class="sayi">${b}</strong></div></div><p>${k<0?'Bir oyun daha şart.':`${esc(A.ad[1-k])} ${rs(GOREV)}.`}</p><button class="ana" id="tekrar">Yeniden oyna</button><button class="sade" id="ayar">Ayarları değiştir</button>`;
+ $('tekrar').onclick=()=>$('basla').click();$('ayar').onclick=()=>{goster('giris');menu()};goster('son')}
+
+const duz=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+function listele(){const q=duz($('ara').value.trim()).split(/\s+/),l=S.filter(s=>{const m=duz(s.ad+' '+s.kim);return q.every(k=>m.includes(k))});
+ $('bulunan').textContent=l.length.toLocaleString('tr-TR')+' şarkı'+(l.length>100?', ilk 100 gösteriliyor':'');
+ $('ul').innerHTML=l.slice(0,100).map(s=>`<li class="${yasak.has(s.id)?'yok':''}"><span><b>${esc(s.ad)}</b><br>${esc(s.kim)}</span><button data-id="${s.id}">${yasak.has(s.id)?'Geri al':'Çıkar'}</button></li>`).join('')}
+$('listeAc').onclick=()=>{goster('liste');listele()};$('listeKapa').onclick=()=>{goster('giris');menu()};$('ara').oninput=listele;
+$('ul').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.id;yasak.has(i)?yasak.delete(i):yasak.add(i);yaz('yasak',[...yasak]);listele()}};
+addEventListener('keydown',e=>{if($('oyun').hidden||e.repeat)return;const n=e.key==='a'||e.key==='A'?0:e.key==='l'||e.key==='L'?1:-1;if(n>=0)document.querySelector(`[data-z="${n}"]:not(:disabled)`)?.click()});
+menu();
+}</script></body></html>
