@@ -58,7 +58,7 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bot
 .ln{display:flex;gap:8px;flex-wrap:wrap}
 .ln a{color:inherit;font-weight:700;background:#ffe58c;border-radius:12px;padding:12px 14px;text-decoration:none;flex:1 1 auto;text-align:center}
 .kucuk{font-size:14px}
-#liste li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1f123522}
+#liste li{content-visibility:auto;contain-intrinsic-size:auto 61px;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid #1f123522}
 #liste ul{list-style:none;margin:0;padding:0}#liste input{width:100%;height:50px;border:0;border-radius:14px;padding:0 14px;background:#fff}
 #liste li.yok span{opacity:.45;text-decoration:line-through}
 .sayi{font-size:74px;font-weight:900;line-height:1}
@@ -88,8 +88,8 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bot
 <section id="son" hidden style="display:grid;gap:18px;text-align:center;margin:auto 0"></section>
 
 <section id="liste" hidden style="display:grid;gap:12px">
- <h2>Şarkı listesi</h2><input id="ara" placeholder="Şarkı ya da sanatçı ara" aria-label="Şarkı ya da sanatçı ara">
- <p class="kucuk" id="bulunan"></p><ul id="ul"></ul><button class="ana" id="listeKapa">Geri dön</button>
+ <div class="sira" style="align-items:center"><h2>Şarkı listesi</h2><button class="ana" id="listeKapa" style="flex:0 0 auto;min-height:48px">Geri dön</button></div><input id="ara" placeholder="Şarkı ya da sanatçı ara" aria-label="Şarkı ya da sanatçı ara">
+ <p class="kucuk" id="bulunan"></p><ul id="ul"></ul><div class="sira" id="dahaSatir"><button id="daha">Daha fazla göster</button><button id="hepsi">Tümünü göster</button></div>
 </section>
 </main>
 <audio id="ses" preload="auto" playsinline></audio>
@@ -207,10 +207,11 @@ function son(){dur();puan();const[a,b]=G.p,k=a===b?-1:a>b?0:1;
  $('tekrar').onclick=()=>$('basla').click();$('ayar').onclick=()=>{goster('giris');menu()};goster('son')}
 
 const duz=s=>s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
+let sinir=100;
 function listele(){const q=duz($('ara').value.trim()).split(/\s+/),l=S.filter(s=>{const m=duz(s.ad+' '+s.kim);return q.every(k=>m.includes(k))});
- $('bulunan').textContent=l.length.toLocaleString('tr-TR')+' şarkı'+(l.length>100?', ilk 100 gösteriliyor':'');
- $('ul').innerHTML=l.slice(0,100).map(s=>`<li class="${yasak.has(s.id)?'yok':''}"><span><b>${esc(s.ad)}</b><br>${esc(s.kim)}</span><button data-id="${s.id}">${yasak.has(s.id)?'Geri al':'Çıkar'}</button></li>`).join('')}
-$('listeAc').onclick=()=>{goster('liste');listele()};$('listeKapa').onclick=()=>{goster('giris');menu()};$('ara').oninput=listele;
+ $('bulunan').textContent=l.length.toLocaleString('tr-TR')+' şarkı'+(l.length>sinir?`, ${sinir.toLocaleString('tr-TR')} tanesi gösteriliyor`:'');$('dahaSatir').hidden=l.length<=sinir;
+ $('ul').innerHTML=l.slice(0,sinir).map(s=>`<li class="${yasak.has(s.id)?'yok':''}"><span><b>${esc(s.ad)}</b><br>${esc(s.kim)}</span><button data-id="${s.id}">${yasak.has(s.id)?'Geri al':'Çıkar'}</button></li>`).join('')}
+$('listeAc').onclick=()=>{sinir=100;goster('liste');listele()};$('listeKapa').onclick=()=>{goster('giris');menu()};$('ara').oninput=()=>{sinir=100;listele()};$('daha').onclick=()=>{sinir+=200;listele()};$('hepsi').onclick=()=>{sinir=S.length;listele()};
 $('ul').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.id;yasak.has(i)?yasak.delete(i):yasak.add(i);yaz('yasak',[...yasak]);listele()}};
 addEventListener('keydown',e=>{if($('oyun').hidden||A.mod!=='bulmaca'||e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;const h=harf(e.key);if(h&&e.key.length===1&&$('kutu'))bas(h)});
 menu();
