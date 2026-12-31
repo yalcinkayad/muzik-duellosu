@@ -95,11 +95,12 @@ fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bot
 </section>
 </main>
 <audio id="ses" preload="auto" playsinline></audio>
-<script>const VERI=/*VERI*/[];</script>
+<script>const VERI=/*VERI*/[];const BASLA=/*BASLA*/{};</script>
 <script>{
+// BASLA: şarkının adının söylenmediği başlangıç saniyesi; yoksa 0, -1 ise ad sorulan türlerde sorulmaz
 // VERI satırı: [id, şarkı, sanatçı, kesit adresi, kapak adresi, dil(0 Türkçe,1 yabancı), sıra(0 en bilinen), kendi listemizde mi]
 const $=i=>document.getElementById(i), esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const S=VERI.map(v=>({id:v[0],ad:v[1],kim:v[2],ses:'https://audio-ssl.itunes.apple.com/itunes-assets/'+v[3],kapak:'https://is1-ssl.mzstatic.com/image/thumb/'+v[4],dil:v[5],sira:v[6],bizim:v[7]}));
+const S=VERI.map(v=>({id:v[0],ad:v[1],kim:v[2],ses:'https://audio-ssl.itunes.apple.com/itunes-assets/'+v[3],kapak:'https://is1-ssl.mzstatic.com/image/thumb/'+v[4],dil:v[5],sira:v[6],bizim:v[7],bas:BASLA[v[0]]||0}));
 const oku=(k,d)=>{try{return JSON.parse(localStorage.getItem('md_'+k))??d}catch{return d}}, yaz=(k,v)=>{try{localStorage.setItem('md_'+k,JSON.stringify(v))}catch{}};
 const MOD={sarki:['Kaç Saniyede?','Zor tur: 1 saniyelik kesitten şarkıyı bul. Ne kadar erken, o kadar çok puan.'],ses:['Bu Ses Kimin?','Dinle, söyleyeni bul.'],ad:['Bu Şarkının Adı Ne?','Dinle, şarkının adını bul.'],dj:['DJ Sensin','Sırayla birbirinize şarkıyı baştan açın. Spotify ya da YouTube Music kullanır.']};
 const SEC={dil:[['karisik','Türkçe ağırlıklı'],['tr','Sadece Türkçe'],['yb','Sadece yabancı']],zor:[['bilinen','En bilinenler'],['hepsi','Hepsi'],['bizim','Bizim şarkılar']],cevap:[['sik','4 şık'],['yaz','Yazarak'],['sesli','Sesli söyle']],tarz:[['hepsi','Hepsi'],['pop','Pop'],['rock','Rock'],['alternatif','Alternatif'],['anadolu','Anadolu rock'],['ozgun','Özgün ve sanat'],['rap','Rap'],['elektronik','Elektronik ve dans']],tur:[[10,'10'],[20,'20'],[30,'30']]};
@@ -123,7 +124,7 @@ document.querySelectorAll('.sec').forEach(d=>d.onclick=e=>{const b=e.target.clos
 ['adA','adB'].forEach((i,n)=>$(i).oninput=()=>{A.ad[n]=$(i).value.trim()||(n?'2. oyuncu':'1. oyuncu');yaz('ayar',A)});
 
 const adMi=()=>A.mod==='sarki'||A.mod==='ad', dilNo=()=>A.dil==='tr'?0:A.dil==='yb'?1:-1;
-const suz=(dil,zor)=>S.filter(s=>!yasak.has(s.id)&&!(adMi()&&adiGecen.has(s.id))&&(dil===-1||s.dil===dil)&&(A.tarz==='hepsi'||s.tarz===A.tarz)&&(zor==='hepsi'||(zor==='bizim'?s.bizim:s.sira<6||s.bizim)));
+const suz=(dil,zor)=>S.filter(s=>!yasak.has(s.id)&&!(adMi()&&(s.bas<0||adiGecen.has(s.id)))&&(dil===-1||s.dil===dil)&&(A.tarz==='hepsi'||s.tarz===A.tarz)&&(zor==='hepsi'||(zor==='bizim'?s.bizim:s.sira<6||s.bizim)));
 // Seçilen türde 30'dan az şarkı kalırsa "Şarkılar" seçimi o tür için "Hepsi"ne genişler
 const genis=()=>A.tarz!=='hepsi'&&A.zor!=='hepsi'&&suz(dilNo(),A.zor).length<30;
 const uygun=dil=>suz(dil,genis()?'hepsi':A.zor);
@@ -141,7 +142,7 @@ $('basla').onclick=()=>{G={tur:0,p:[0,0],kul:new Set,sonKim:[]}; if(!uygun(dilNo
  $('sA').textContent=A.ad[0];$('sB').textContent=A.ad[1];goster('oyun');yeni()};
 $('bitir').onclick=()=>{dur();G.tur?son():(goster('giris'),menu())};
 function puan(){$('pA').textContent=G.p[0];$('pB').textContent=G.p[1]}
-function dur(){clearTimeout(zaman);calNo++;ses.pause();$('plak').classList.remove('don')}
+function dur(){clearTimeout(zaman);calNo++;ses.pause();ses.muted=false;$('plak').classList.remove('don')}
 const kisi=()=>(G.tur+1)%2; // tek turlar 1. oyuncunun, çift turlar 2. oyuncunun
 function yeni(){dur();if(G.tur>=G.top)return son();G.tur++;puan();G.kim=kisi();$('etiket').style.backgroundImage='';$('etiket').textContent='?';$('turY').textContent=`Tur ${G.tur}/${G.top}.`;
  $('plak').hidden=A.mod==='dj';$('oyun').dataset.sira=A.mod==='dj'?'':G.kim;
@@ -171,9 +172,13 @@ function uzak(a,b){let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i
 function tutar(y){const a=sade(y);if(!a)return false;const d=A.mod==='ses'?[G.s.kim,...parca(G.s.kim)]:[G.s.ad,G.s.ad.split(/[(\[]| - /)[0]];
  return d.map(sade).filter(Boolean).some(b=>uzak(a,b)<=(b.length<5?0:b.length<10?1:2))}
 
+// Sessizken istenen saniyeye gider; varınca döner. Telefonlar çalmadan önce ileri sarmayı yok sayabiliyor
+async function git(sn,no){for(let i=0;i<80&&no===calNo;i++){const f=ses.currentTime-sn;if(!ses.seeking&&f>-.3&&f<2){if(f<.4)return;ses.currentTime=sn}else if(!ses.seeking)ses.currentTime=sn;await new Promise(r=>setTimeout(r,60))}
+ if(no===calNo)throw new Error('ileri sarılamadı')}
 async function cal(sn,yenile=true){dur();const no=calNo,d=$('cal');d&&(d.textContent='Yükleniyor');
- try{ses.currentTime=0}catch{}
- try{await ses.play()}catch(e){if(no!==calNo)return;
+ const bas=adMi()&&sn<30?Math.min(G.s.bas,30-sn):0; // ad sorulan türlerde kesit, adın geçmediği yerden başlar
+ try{ses.currentTime=bas}catch{}
+ try{ses.muted=bas>0;await ses.play();if(bas>0){await git(bas,no);if(no===calNo)ses.muted=false}}catch(e){if(no!==calNo)return;
   if(yenile&&e.name!=='NotAllowedError'){try{const j=await(await fetch('https://itunes.apple.com/lookup?country=tr&id='+G.s.id)).json(),u=j.results[0]?.previewUrl;if(no!==calNo)return;if(u){G.s.ses=u;ses.src=u;return cal(sn,false)}}catch{} if(no!==calNo)return}
   $('alan').innerHTML=`<div class="kart"><b>Bu şarkı çalınamadı.</b><p>İnternet bağlantını kontrol et ya da başka şarkıya geç. Kimse puan kaybetmez.</p><div class="sira"><button id="dene">Tekrar dene</button><button class="ana" id="baska">Başka şarkı</button></div></div>`;
   $('dene').onclick=()=>{calma();cal(sn)};$('baska').onclick=()=>{G.tur--;yeni()};return}

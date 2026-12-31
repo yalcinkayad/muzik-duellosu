@@ -36,6 +36,6 @@ for a in sira:
 # aynı kaydın iki sanatçı altında tekrarını at
 ids=set();out=[o for o in out if not(o[0] in ids or ids.add(o[0]))]
 v=json.dumps(out,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')
-open('muzik-duellosu.html','w',encoding='utf8').write(open('sablon.html',encoding='utf8').read().replace('/*VERI*/[]',v))
+open('muzik-duellosu.html','w',encoding='utf8').write(open('sablon.html',encoding='utf8').read().replace('/*VERI*/[]',v).replace('/*BASLA*/{}',open('data/basla.json').read()))
 print('toplam',len(out),'türkçe',sum(o[5]==0 for o in out),'yabancı',sum(o[5] for o in out),'favori',sum(o[7] for o in out))
 print('az:',[x for x in rapor if x[1]=='yok' or x[1]<5])
