@@ -8,20 +8,20 @@ permissions:
 jobs:
   tara:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
-        parca: [0]
+        parca: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: (command -v ffmpeg || (sudo apt-get update -q && sudo apt-get install -yq ffmpeg)) >/dev/null; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q faster-whisper demucs
-      - run: python -u tara.py ${{ matrix.parca }} 95 ../sonuc-${{ matrix.parca }}.json 40
+      - run: python -u tara.py ${{ matrix.parca }} 20 ../sonuc-${{ matrix.parca }}.json
         working-directory: kaynak
-        env: {SARKILAR: '[899910091, 1770003038, 1804124377, 1533266196, 1830522305, 896875470, 895886128, 575907620, 1804130987]'}
       - uses: actions/upload-artifact@v4
+        if: always()
         with: {name: 'sonuc-${{ matrix.parca }}', path: 'sonuc-*.json'}
   topla:
     needs: tara

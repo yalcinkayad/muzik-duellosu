@@ -48,8 +48,11 @@ with cf.ThreadPoolExecutor(1) as ex:
             x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',yol,'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
             W,b=yazi(x,v[5]); ayri=0
             if len(W)<9: # müzik sözü bastırmış olabilir: vokali ayırıp yeniden dinle
-                W2,b2=yazi(vokal(yol),v[5]); ayri=1
+                y=vokal(yol); W2,b2=yazi(y,v[5]); ayri=1
                 if len(W2)>len(W): W,b=W2,b2
+                if len(W)<9: # hâlâ boşsa iki yarıyı ayrı dinle
+                    o=len(y)//2; W3=yazi(y[:o],v[5])[0]; W3+=[(k,c+o/16000,d+o/16000,g) for k,c,d,g in yazi(y[o:],v[5])[0]]; ayri=2
+                    if len(W3)>len(W): W=W3
         except Exception as e: print(v[0],repr(e)); out[v[0]]={'hata':2}; continue
         T=[sade(x) for x in re.split(r'[\(\[]| - ',v[1])[0].split()]; T=[t for t in T if t] or [sade(v[1])]; ad=''.join(T); H=[];K=[]
         for i in range(len(W)):
@@ -60,7 +63,8 @@ with cf.ThreadPoolExecutor(1) as ex:
             if len(T)>1:
                 q=max([on(W[i][0],t,W[i][0]) for t in T if len(t)>3] or [0])
                 if q>=.8: K.append([W[i][1],W[i][2],round(q,2)])
-        out[v[0]]={'ayri':ayri,'sure':round(b.duration,1),'dil':b.language,'kelime':len(W),'guven':round(sum(w[3] for w in W)/len(W),2) if W else 0,'ses':[[w[1],w[2]] for w in W],'ad':H,'parca':K}
+        out[v[0]]={'ayri':ayri,'sure':round(len(x)/16000,1),'dil':b.language,'kelime':len(W),'guven':round(sum(w[3] for w in W)/len(W),2) if W else 0,'ses':[[w[1],w[2]] for w in W],'ad':H,'parca':K}
+        if len(out)%20==0: json.dump(out,open(cikti,'w'),separators=(',',':')); print(len(out),int(time.time()-bas),flush=True)
         if adet: print(v[1],'|',v[2],len(W),out[v[0]]['guven'],'AD',H,'PARCA',K,flush=True)
 if all("hata" in x for x in out.values()): sys.exit("hiçbir kesit okunamadı")
 print('süre',time.time()-bas,'şarkı',len(out)); json.dump(out,open(cikti,'w'),separators=(',',':'))
