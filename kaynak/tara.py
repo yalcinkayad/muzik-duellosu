@@ -1,5 +1,6 @@
 # Kesitlerde şarkı adının söylendiği anları bulur. Şarkı sözü kaydedilmez, yalnızca süreler ve benzerlik puanları yazılır.
 # Kullanım: python tara.py PARÇA PARÇA_SAYISI ÇIKTI [ADET]
+# GitHub Actions'ta 20 parça hâlinde çalıştırıldı. Gerekenler: ffmpeg, faster-whisper, demucs, torch
 import os,sys,json,re,subprocess,numpy as np,unicodedata,tempfile,time,urllib.request,concurrent.futures as cf
 from faster_whisper import WhisperModel
 p,n,cikti=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; adet=int(sys.argv[4]) if len(sys.argv)>4 else None
