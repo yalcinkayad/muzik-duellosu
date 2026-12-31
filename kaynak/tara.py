@@ -43,4 +43,5 @@ with cf.ThreadPoolExecutor(1) as ex:
                 if q>=.8: K.append([W[i][1],W[i][2],round(q,2)])
         out[v[0]]={'sure':round(b.duration,1),'dil':b.language,'kelime':len(W),'guven':round(sum(w[3] for w in W)/len(W),2) if W else 0,'ses':[[w[1],w[2]] for w in W],'ad':H,'parca':K}
         if adet: print(v[1],'|',v[2],len(W),out[v[0]]['guven'],'AD',H,'PARCA',K,flush=True)
+if all("hata" in x for x in out.values()): sys.exit("hiçbir kesit okunamadı")
 print('süre',time.time()-bas,'şarkı',len(out)); json.dump(out,open(cikti,'w'),separators=(',',':'))
