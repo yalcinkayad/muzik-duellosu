@@ -1,0 +1,40 @@
+name: Kesit taraması
+on:
+  push:
+    branches: [claude/project-thread-fzmaoj]
+    paths: [.github/workflows/tara.yml]
+permissions:
+  contents: write
+jobs:
+  tara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        parca: [0]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q faster-whisper requests
+      - run: python -u tara.py ${{ matrix.parca }} 95 ../sonuc-${{ matrix.parca }}.json 40
+        working-directory: kaynak
+      - uses: actions/upload-artifact@v4
+        with: {name: 'sonuc-${{ matrix.parca }}', path: 'sonuc-*.json'}
+  topla:
+    needs: tara
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: gelen, merge-multiple: true}
+      - run: |
+          python3 -c "
+          import json,glob
+          o={}
+          for f in glob.glob('gelen/*.json'): o.update(json.load(open(f)))
+          json.dump(o,open('kaynak/data/tarama.json','w'),separators=(',',':')); print(len(o))"
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add kaynak/data/tarama.json; git commit -m 'Kesit taraması sonuçları'; git pull --no-rebase --no-edit; git push
