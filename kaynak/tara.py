@@ -1,6 +1,6 @@
 # Kesitlerde şarkı adının söylendiği anları bulur. Şarkı sözü kaydedilmez, yalnızca süreler ve benzerlik puanları yazılır.
 # Kullanım: python tara.py PARÇA PARÇA_SAYISI ÇIKTI [ADET]
-import sys,json,re,unicodedata,tempfile,time,urllib.request,concurrent.futures as cf
+import sys,json,re,subprocess,numpy as np,unicodedata,tempfile,time,urllib.request,concurrent.futures as cf
 from faster_whisper import WhisperModel
 p,n,cikti=int(sys.argv[1]),int(sys.argv[2]),sys.argv[3]; adet=int(sys.argv[4]) if len(sys.argv)>4 else None
 def sade(s):
@@ -28,7 +28,8 @@ with cf.ThreadPoolExecutor(1) as ex:
     for v,yol in zip(V,ex.map(indir,V)):
         if not yol: out[v[0]]={'hata':1}; continue
         try:
-            seg,b=m.transcribe(yol,language='tr' if v[5]==0 else None,word_timestamps=True,beam_size=5,condition_on_previous_text=False,temperature=[0,.4])
+            x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',yol,'-ac','1','-ar','16000','-f','f32le','-'],capture_output=True,check=True).stdout,np.float32)
+            seg,b=m.transcribe(x,language='tr' if v[5]==0 else None,word_timestamps=True,beam_size=5,condition_on_previous_text=False,temperature=[0,.4])
             W=[(sade(w.word),round(w.start,2),round(w.end,2),w.probability) for g in seg for w in g.words]
         except Exception as e: print(v[0],repr(e)); out[v[0]]={'hata':2}; continue
         W=[w for w in W if w[0]]
